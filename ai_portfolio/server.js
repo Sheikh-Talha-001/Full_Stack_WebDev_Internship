@@ -9,12 +9,12 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json()); // Parses incoming JSON requests
 
-// Serve static files from the 'ai_portfolio' directory
-app.use(express.static(__dirname));
+// Serve static files from the 'public' directory
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Default route to serve index.html
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'));
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // API Endpoint to handle contact form submission
@@ -33,7 +33,12 @@ app.post('/api/contact', (req, res) => {
     res.status(200).json({ message: 'Thank you! Your message has been received successfully.' });
 });
 
-// Start the server
-app.listen(PORT, () => {
-    console.log(`Server is running locally at http://localhost:${PORT}`);
-});
+// Start the server (conditionally for local dev; Vercel handles it otherwise)
+if (process.env.VERCEL !== '1') {
+    app.listen(PORT, () => {
+        console.log(`Server is running locally at http://localhost:${PORT}`);
+    });
+}
+
+// Export the app for Vercel
+module.exports = app;

@@ -1,6 +1,5 @@
 module.exports = (req, res) => {
-    // Vercel serverless functions natively handle CORS based on project settings, 
-    // but we can explicitly set headers if needed.
+    // Vercel serverless functions natively handle CORS based on project settings
     res.setHeader('Access-Control-Allow-Credentials', true);
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
@@ -27,7 +26,6 @@ module.exports = (req, res) => {
         return res.status(400).json({ error: 'All fields are required.' });
     }
 
-    // In a real scenario, you'd save it to a database or send an email here.
     console.log(`[Vercel Serverless] Received contact submission from ${name} (${email}): ${message}`);
 
     // Return success response
